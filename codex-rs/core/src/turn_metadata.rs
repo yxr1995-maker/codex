@@ -169,6 +169,12 @@ impl TurnMetadataState {
         );
         let sandbox_mode =
             Some(permission_profile_policy_tag(permission_profile, cwd.as_path()).to_string());
+        tracing::info!(
+            permission_profile = ?permission_profile,
+            sandbox_mode = ?sandbox_mode,
+            cwd = ?cwd.as_path(),
+            "resolved permission profile and sandbox_mode for turn"
+        );
         let agent_name = session_source
             .get_agent_path()
             .unwrap_or_else(AgentPath::root)
